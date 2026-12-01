@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clínica Yaber · Así contesta el teléfono</title>
+<style>
+  :root { --oscuro: #2B2B2B; --acento: #0E8A7E; --suave: #EAF5F3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color: var(--oscuro); background: #F4F6F6; min-height: 100vh; }
+  .caja { max-width: 560px; margin: 0 auto; padding: 28px 20px 40px; text-align: center; }
+  .logo { height: 46px; margin: 4px auto 18px; display: block; }
+  h1 { font-size: 26px; line-height: 1.2; margin-bottom: 8px; }
+  .sub { font-size: 16px; color: #555; line-height: 1.45; margin-bottom: 26px; }
+  #llamada { background: #fff; border-radius: 22px; padding: 30px 20px 24px; box-shadow: 0 6px 24px rgba(0,0,0,.08); display: flex; flex-direction: column; align-items: center; }
+  .anillo { width: 132px; height: 132px; border-radius: 50%; background: var(--suave); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; transition: box-shadow .2s; }
+  #llamada.hablando .anillo { box-shadow: 0 0 0 10px rgba(14,138,126,.18), 0 0 0 22px rgba(14,138,126,.08); }
+  .anillo span { font-size: 54px; }
+  #boton-llamar { width: 100%; max-width: 340px; border: 0; border-radius: 999px; padding: 18px 20px; font-size: 20px; font-weight: 700; color: #fff; background: var(--acento); cursor: pointer; box-shadow: 0 4px 14px rgba(14,138,126,.35); }
+  #boton-llamar.cortar { background: #D93025; box-shadow: 0 4px 14px rgba(217,48,37,.35); }
+  #boton-llamar:disabled { opacity: .6; cursor: wait; }
+  #estado-llamada { margin-top: 12px; font-size: 15px; color: #666; min-height: 20px; }
+  #subtitulos { width: 100%; max-height: 230px; overflow-y: auto; margin-top: 16px; text-align: left; font-size: 15px; line-height: 1.4; }
+  #subtitulos:empty { display: none; }
+  #subtitulos p { padding: 8px 12px; border-radius: 12px; margin: 6px 0; max-width: 88%; }
+  #subtitulos p.ia { background: var(--suave); }
+  #subtitulos p.yo { background: #F1F1F1; margin-left: auto; }
+  .ejemplos { margin-top: 26px; text-align: left; }
+  .ejemplos h2 { font-size: 17px; margin-bottom: 10px; text-align: center; }
+  .ejemplos li { list-style: none; background: #fff; border-left: 5px solid var(--acento); border-radius: 10px; padding: 11px 14px; margin: 8px 0; font-size: 16px; }
+  .nota { margin-top: 22px; font-size: 13.5px; color: #777; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="caja">
+  <img class="logo" src="logo-yaber.png" alt="Clínica Yaber">
+  <h1>Así contestaría el teléfono de la clínica</h1>
+  <p class="sub">Toque el botón, permita el micrófono y háblele como si fuera un paciente. Mejor con audífonos.</p>
+
+  <div id="llamada">
+    <div class="anillo"><span>📞</span></div>
+    <button id="boton-llamar" onclick="alternarLlamada()">Llamar a Clínica Yaber</button>
+    <div id="estado-llamada"></div>
+    <div id="subtitulos"></div>
+  </div>
+
+  <div class="ejemplos">
+    <h2>Pregúntele, por ejemplo</h2>
+    <ul>
+      <li>«¿Dónde están ubicados? ¿Tienen estacionamiento?»</li>
+      <li>«¿Cuánto vale la evaluación?»</li>
+      <li>«Quiero ponerme botox»</li>
+      <li>«¿Atienden con Fonasa?»</li>
+    </ul>
+  </div>
+  <p class="nota">Es una demostración: responde con la información de la clínica, pero no agenda horas de verdad.</p>
+</div>
+
+<script type="module">
+import { Conversation } from "./elevenlabs-client.mjs";
+// Agente de demo de Clínica Yaber, voz Marcela con los ajustes «humanos» de la demo de CDS (demo-cds/crear_agente_yaber.py).
+const AGENTE = "agent_3201m8sdwr7kfjd8ckb98fsbrxvq";
+const $ = (id) => document.getElementById(id);
+// Audio por websocket por defecto (con WebRTC se perdían pedazos de palabras, demo CDS 24-11). ?conexion=webrtc = la otra.
+const CONEXION = new URLSearchParams(location.search).get("conexion") === "webrtc" ? "webrtc" : "websocket";
+
+let llamada = null, conectando = false;
+window.alternarLlamada = async () => {
+  if (conectando) return;                        // una sola llamada a la vez (doble toque)
+  if (llamada) { await llamada.endSession(); return; }
+  conectando = true; $("boton-llamar").disabled = true;
+  let vencida = false;
+  // Si en 20 s no conecta (permiso del micrófono sin contestar, sin micrófono), se suelta el botón para reintentar.
+  const tope = setTimeout(() => { vencida = true; conectando = false; $("boton-llamar").disabled = false; $("estado-llamada").textContent = "No se pudo conectar. Revise el permiso del micrófono e intente de nuevo."; }, 20000);
+  try {
+    $("subtitulos").innerHTML = "";
+    $("estado-llamada").textContent = "Conectando… si le pide permiso, permita el micrófono";
+    const sesion = await Conversation.startSession({
+      agentId: AGENTE, connectionType: CONEXION, dynamicVariables: { canal: "llamada", genero: "mujer" },
+      onConnect: () => { $("estado-llamada").textContent = "En llamada"; $("boton-llamar").textContent = "Colgar"; $("boton-llamar").classList.add("cortar"); },
+      onDisconnect: () => { llamada = null; $("boton-llamar").disabled = false; $("estado-llamada").textContent = "Llamada terminada"; $("boton-llamar").textContent = "Llamar a Clínica Yaber"; $("boton-llamar").classList.remove("cortar"); $("llamada").classList.remove("hablando"); },
+      onModeChange: ({ mode }) => { $("llamada").classList.toggle("hablando", mode === "speaking"); $("estado-llamada").textContent = mode === "speaking" ? "Hablando…" : "Escuchando…"; },
+      onMessage: ({ source, message }) => {
+        if (!message) return;
+        const p = document.createElement("p"); p.className = source === "ai" ? "ia" : "yo"; p.textContent = message; $("subtitulos").appendChild(p); $("subtitulos").scrollTop = 1e9;
+      },
+      onError: (e) => { $("estado-llamada").textContent = "No se pudo conectar: " + e; },
+    });
+    if (vencida) { await sesion.endSession(); return; }   // llegó tarde: se corta para que no queden dos
+    llamada = sesion;
+  } catch (e) {
+    llamada = null;
+    if (!vencida) $("estado-llamada").textContent = /permission|notallowed|denied/i.test(String(e && (e.name || e.message || e))) ? "Necesito permiso para usar el micrófono" : "No se pudo conectar. Intente de nuevo.";
+  } finally {
+    clearTimeout(tope);
+    if (!vencida) { conectando = false; if (!llamada) $("boton-llamar").disabled = false; else $("boton-llamar").disabled = false; }
+  }
+};
+</script>
+</body>
+</html>

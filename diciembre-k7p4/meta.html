@@ -1,0 +1,77 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Clínica Yaber · Diciembre 2026</title><style>
+:root { --osc: #2B2B2B; --ac: #0E8A7E; --suave: #F1F7F6; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color: #1d1d1f; background: #fafafa; line-height: 1.45; }
+nav { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid #e6e6e6; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; }
+nav a { white-space: nowrap; text-decoration: none; color: var(--osc); font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 99px; background: #f0f0f0; }
+section { max-width: 1000px; margin: 0 auto; padding: 56px 20px; }
+.hero { text-align: center; padding-top: 64px; }
+.hero img { height: 70px; }
+h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.08; color: var(--osc); margin: 22px 0 14px; }
+.sub { font-size: 20px; color: #555; max-width: 720px; margin: 0 auto; }
+.eti { display: inline-block; background: var(--ac); color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 14px; }
+h2 { font-size: clamp(26px, 4.4vw, 40px); line-height: 1.12; color: var(--osc); margin-bottom: 12px; }
+.lead { font-size: 19px; color: #444; max-width: 760px; margin-bottom: 26px; }
+.meses { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.mes { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 2px 14px rgba(0,0,0,.06); }
+.mn { font-size: 22px; font-weight: 800; color: var(--osc); }
+.mnota { font-size: 13px; color: #777; margin-bottom: 8px; }
+.big { font-size: 76px; font-weight: 900; color: var(--ac); line-height: 1; }
+.big small { font-size: 36px; }
+.bl { font-size: 15px; color: #444; margin: 6px 0 14px; }
+.fila { display: flex; justify-content: space-between; border-top: 1px solid #eee; padding: 7px 0; font-size: 15px; }
+.nota { font-size: 14px; color: #666; margin-top: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.card { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 2px 14px rgba(0,0,0,.06); }
+.card h3 { font-size: 19px; color: var(--osc); margin-bottom: 8px; }
+.card p { font-size: 16px; color: #444; }
+.ok { border-left: 6px solid var(--ac); }
+.num { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--ac); color: #fff; font-weight: 800; align-items: center; justify-content: center; margin-bottom: 10px; }
+.pasos { counter-reset: p; list-style: none; max-width: 760px; }
+.pasos li { counter-increment: p; position: relative; padding: 14px 0 14px 54px; border-bottom: 1px solid #e8e8e8; font-size: 17px; }
+.pasos li::before { content: counter(p); position: absolute; left: 0; top: 12px; width: 38px; height: 38px; border-radius: 50%; background: var(--osc); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.idbox { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: var(--suave); border: 2px dashed var(--ac); border-radius: 14px; padding: 16px 18px; margin: 18px 0; max-width: 760px; }
+.idbox code { font-size: 28px; font-weight: 800; letter-spacing: .04em; color: var(--osc); }
+button, .btn { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 12px 18px; cursor: pointer; background: var(--ac); color: #fff; text-decoration: none; display: inline-block; }
+.hall { list-style: none; max-width: 820px; }
+.hall li { background: #fff; border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; box-shadow: 0 1px 8px rgba(0,0,0,.05); font-size: 17px; }
+.hall b { color: #B3261E; }
+.velo { display: flex; gap: 18px; flex-wrap: wrap; margin: 18px 0; }
+.velo > div { background: #fff; border-radius: 16px; padding: 16px 22px; box-shadow: 0 2px 14px rgba(0,0,0,.06); text-align: center; min-width: 150px; }
+.velo .v { font-size: 46px; font-weight: 900; }
+.velo .antes { color: #B3261E; } .velo .desp { color: var(--ac); }
+.web img { width: 100%; max-width: 760px; border-radius: 14px; border: 1px solid #ddd; display: block; margin: 8px 0 14px; }
+.vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.vids video { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 14px; background: #000; display: block; }
+.vids figcaption { text-align: center; font-weight: 700; margin-top: 6px; }
+@media (max-width: 640px) { .vids { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; } }
+.precio { font-size: 40px; font-weight: 900; color: var(--ac); line-height: 1; margin-top: 6px; }
+.det { font-size: 13px; color: #666; margin: 4px 0 10px; }
+.serv ul { list-style: none; }
+.serv li { font-size: 15px; padding: 4px 0 4px 22px; position: relative; }
+.serv li::before { content: '✓'; position: absolute; left: 0; color: var(--ac); font-weight: 800; }
+.cinta { display: inline-block; background: #F5B800; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; }
+.llamar { background: var(--osc); color: #fff; border-radius: 22px; padding: 34px 26px; text-align: center; }
+.llamar h2 { color: #fff; }
+.llamar p { font-size: 18px; color: #ddd; max-width: 640px; margin: 0 auto 22px; }
+.llamar .btn { font-size: 20px; padding: 16px 28px; }
+.promo { background: var(--ac); color: #fff; border-radius: 22px; padding: 30px 24px; text-align: center; margin-top: 22px; }
+.promo .pn { font-size: 28px; margin: 6px 0; } .promo .pn b { font-size: 60px; } .promo s { opacity: .7; }
+footer { text-align: center; color: #888; font-size: 13px; padding: 30px 20px 50px; }
+</style></head><body>
+<section class="hero" style="padding-bottom:0"><img src="media/logo.png" alt="Clínica Yaber"></section><section id="meta">
+  <span class="eti">Conectar Meta</span>
+  <h2>El último paso: ver cuánto cuesta cada paciente</h2>
+  <p class="lead">Con la cuenta de anuncios conectada, Waly Ads muestra lo que gastaste en cada campaña, cuántos pacientes llegaron de cada una y cuánto te costó cada paciente que paga. <b>No necesitas pasarnos ninguna clave</b>: basta con compartirnos la cuenta de anuncios como socio, solo para ver resultados.</p>
+  <div class="idbox"><span>ID de nuestro negocio:</span><code id="idneg">990872897447156</code><button onclick="navigator.clipboard.writeText('990872897447156');this.textContent='¡Copiado!'">Copiar</button></div>
+  <ol class="pasos">
+    <li><b>Quién lo hace:</b> el dueño de la cuenta de anuncios, con un usuario administrador. Si la cuenta la creó la agencia, lo hace la agencia; si es de la clínica y la agencia solo la maneja, lo haces tú.</li>
+    <li>Entra a <b>business.facebook.com/settings</b> y toca <b>Usuarios → Socios → Agregar</b>.</li>
+    <li>Elige la opción de <b>darle acceso a un socio a tus activos</b> (así llama Meta a tus cuentas y páginas), no la de pedir acceso, y pega el número de arriba donde pide el identificador del socio.</li>
+    <li>En <b>Cuentas publicitarias</b> marca la cuenta de Clínica Yaber y dale solo permiso para <b>ver rendimiento</b> (informes). No hace falta permiso para crear ni cambiar anuncios.</li>
+    <li>Toca el botón final (<b>Asignar activos</b> o <b>Guardar</b>) y avísanos. Si queda pendiente, otro administrador tiene que aprobarlo. Nosotros lo conectamos a tu aplicación.</li>
+  </ol>
+  <p class="nota">Meta cambia el nombre de los botones cada tanto. Si algo no aparece igual, o si la cuenta de anuncios es personal y no de un negocio, mándanos una foto de la pantalla y lo hacemos juntos en 5 minutos. Ayuda oficial de Meta: <a href="https://www.facebook.com/business/help/1717412048538897" target="_blank">facebook.com/business/help</a>.</p>
+</section></body></html>
